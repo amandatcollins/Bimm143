@@ -110,7 +110,7 @@ arguments** (i.e. inputs I must give that don’t have a default value)
 sample(x=1:10, size=4)
 ```
 
-    [1]  5  6 10  7
+    [1]  9  1  7 10
 
 We can use this with “A”, “C”, “G”, and “T” as input x to make random
 nucleotide sequences.
@@ -119,7 +119,7 @@ nucleotide sequences.
 sample(x=c("A","C","G","T"), size=8, replace=TRUE)
 ```
 
-    [1] "G" "C" "C" "A" "A" "C" "C" "A"
+    [1] "C" "T" "G" "T" "T" "C" "C" "C"
 
 Cool! We have a working snipet of code that does something useful! This
 can serve as the “body” of our first function
@@ -134,7 +134,7 @@ generate_dna <- function(len) {
 generate_dna(6)
 ```
 
-    [1] "A" "T" "A" "T" "C" "A"
+    [1] "A" "C" "G" "A" "T" "C"
 
 > **Q2b** Your second version should optionally be able to return either
 > a multi-element vector of single character nucleotides (as before) or
@@ -179,25 +179,25 @@ generate_dna <- function(len, collapse=FALSE) {
 generate_dna(6, collapse=T)
 ```
 
-    [1] "TTGGGC"
+    [1] "AGCAAA"
 
 ``` r
 generate_dna(6, collapse=F)
 ```
 
-    [1] "C" "T" "T" "G" "C" "T"
+    [1] "A" "C" "A" "C" "C" "G"
 
 ``` r
 generate_dna(6, collapse=T)
 ```
 
-    [1] "TAAGGA"
+    [1] "CGGAGT"
 
 ``` r
 generate_dna(6)
 ```
 
-    [1] "G" "T" "T" "C" "A" "A"
+    [1] "G" "G" "A" "G" "T" "G"
 
 \< **Q2c** Finally, create a final version of your function that prints
 out a FASTA format sequence with an id line indicating the sequence
@@ -233,7 +233,7 @@ x <- generate_dna(10, fasta=T)
 ```
 
     >length10
-    CAATGACTTG
+    CACTAGTCCG
 
 ## A new generate protein function
 
@@ -274,7 +274,7 @@ x <- generate_protein(10, fasta=T)
 ```
 
     >length10
-    LQHRSVFVHH
+    WRKYGALNLT
 
 > **Q4** Adapt and use your generate_protein() function to generate a
 > series of random protein sequences ranging from 6 to 13 amino acids in
@@ -287,56 +287,56 @@ x <- generate_protein(6, fasta=TRUE)
 ```
 
     >length6
-    HWPCRW
+    MCNIIF
 
 ``` r
 x <- generate_protein(7, fasta=TRUE)
 ```
 
     >length7
-    MQKGNGM
+    IECPTHI
 
 ``` r
 x <- generate_protein(8, fasta=TRUE)
 ```
 
     >length8
-    WWNINNKG
+    DPWHCWHW
 
 ``` r
 x <- generate_protein(9, fasta=TRUE)
 ```
 
     >length9
-    LEIWHDYMV
+    AKGVYMVHF
 
 ``` r
 x <- generate_protein(10, fasta=TRUE)
 ```
 
     >length10
-    LCTAPWMHFM
+    RCTCCPGEST
 
 ``` r
 x <- generate_protein(11, fasta=TRUE)
 ```
 
     >length11
-    FGRHEPIAHWM
+    VWSFCNYSGGS
 
 ``` r
 x <- generate_protein(12, fasta=TRUE)
 ```
 
     >length12
-    CNKIRMQIVRYT
+    FPVWISLCSKHI
 
 ``` r
 x <- generate_protein(13, fasta=TRUE)
 ```
 
     >length13
-    KCSNAVFPEVDLT
+    YYNIVQWNAHHAW
 
 We can do this with a `for()` loop:
 
@@ -359,72 +359,72 @@ for(len in 6:13) {
 ```
 
     >length6
-    TLNDNF
+    WWDEWR
 
     >length7
-    HPRAKIV
+    CDRQYIR
 
     >length8
-    IRRVLFVA
+    PFNYNRVP
 
     >length9
-    NQFAMIMVM
+    WPLHSFKQY
 
     >length10
-    KSSQKMLWNY
+    KCDYMAMTWE
 
     >length11
-    IYCWFWYLRAD
+    WHFQKCYYYNF
 
     >length12
-    TLKQTDDGGLAG
+    MYMPIQLKMDSG
 
     >length13
-    WCVFLVVTAWHHC
+    HGKCCRQCGIEMT
 
 ``` r
 sapply(3:13, generate_protein, fasta=T)
 ```
 
     >length3
-    IKV
+    IGG
 
     >length4
-    FVHT
+    KCPE
 
     >length5
-    KWLRK
+    YTRQE
 
     >length6
-    KAFNQQ
+    YFWNPI
 
     >length7
-    YSITWPT
+    VPVERTN
 
     >length8
-    PRRRCPHH
+    RQQQVSNL
 
     >length9
-    ALKQEDQYS
+    MWKLENSHW
 
     >length10
-    GHEDGVYAKI
+    WWPHNDHPKE
 
     >length11
-    GVVNTFNVLEH
+    LIQHMQWDPNL
 
     >length12
-    PMWFTDFCHDMN
+    SSNQVTFSSDRH
 
     >length13
-    DDPQGKEPNKWPV
+    DMRYHWSYSLRHF
 
-     [1] ">length3\nIKV\n\n"            ">length4\nFVHT\n\n"          
-     [3] ">length5\nKWLRK\n\n"          ">length6\nKAFNQQ\n\n"        
-     [5] ">length7\nYSITWPT\n\n"        ">length8\nPRRRCPHH\n\n"      
-     [7] ">length9\nALKQEDQYS\n\n"      ">length10\nGHEDGVYAKI\n\n"   
-     [9] ">length11\nGVVNTFNVLEH\n\n"   ">length12\nPMWFTDFCHDMN\n\n" 
-    [11] ">length13\nDDPQGKEPNKWPV\n\n"
+     [1] ">length3\nIGG\n\n"            ">length4\nKCPE\n\n"          
+     [3] ">length5\nYTRQE\n\n"          ">length6\nYFWNPI\n\n"        
+     [5] ">length7\nVPVERTN\n\n"        ">length8\nRQQQVSNL\n\n"      
+     [7] ">length9\nMWKLENSHW\n\n"      ">length10\nWWPHNDHPKE\n\n"   
+     [9] ">length11\nLIQHMQWDPNL\n\n"   ">length12\nSSNQVTFSSDRH\n\n" 
+    [11] ">length13\nDMRYHWSYSLRHF\n\n"
 
 ## BLASTp search against nr - are our peptides “unique in nature”?
 
