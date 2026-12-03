@@ -8,7 +8,7 @@ My classwork for [BIMM143](https://bioboot.github.io/bimm143_F26/) at UC San Die
 - Class 07: [Machine learning for Bioinformatics 1]()
 - Class 08: [Unsupervised learning mini-project]()
 - Class 10: [Candy Project]()
-- Class 12: [Transcriptomics, RNA-Seq analysis, and the interpretation of gene lists]()
+- Class 12: [Transcriptomics, RNA-Seq analysis, and Interpretation of Genes]()
 - Class 13: [RNA-Seq Mini Project]()
 - Class 15: [Essential UNIX for bioinformatics]()
 - Class 16: [Analyzing sequencing data in the cloud]()
