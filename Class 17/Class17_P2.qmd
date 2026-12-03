@@ -1,0 +1,49 @@
+---
+title: "Class17_P2"
+author: "Amanda Collins (A17767170)"
+format: pdf
+editor: visual
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+url <- "https://bioboot.github.io/bimm143_F26/class-material/rs8067378_ENSG00000172057.6.txt"
+expr <- read.table(url)
+head(expr)
+```
+
+
+## Q13. Sample Size and Median Expression per genotype
+
+# Sample size per genotype
+
+```{r}
+table(expr$geno)
+```
+
+# Median expression per genotype
+
+```{r}
+tapply(expr$exp, expr$geno, median)
+```
+
+# Same medians from the boxplot object, as the hint suggests
+```{r}
+bp <- boxplot(exp ~ geno, data = expr)
+bp$stats[3, ]
+```
+
+## Q14. Boxplot of expression per genotype
+
+```{r}
+library(ggplot2)
+ggplot(expr, aes(geno, exp, fill = geno)) +
+  geom_boxplot(notch = TRUE) +
+  geom_jitter(width = 0.2, alpha = 0.3) +
+  labs(x = "rs8067378 genotype", y = "ORMDL3 expression")
+```
+
+> Expression of ORMDL3 is clearly higher in A/A individuals than in G/G individuals. Therefore, SNP does effect the expression of ORMDL3.
