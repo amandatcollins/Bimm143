@@ -1,0 +1,30 @@
+---
+title: "Class 04: Class 4 First Steps with R"
+author: "Amanda Collins (A17767170)"
+format: html
+editor: visual
+---
+
+```{r}
+#Class 4 my first R script
+x <- 1:50
+plot(x)
+```
+
+```{r}
+plot(x,sin(x))
+```
+
+```{r}
+plot(x,sin(x), typ="l")
+```
+
+```{r}
+plot(x,sin(x), typ="l",col="pink")
+```
+
+```{r}
+plot(x,sin(x), typ="l",col="pink",lwd=4)
+```
+
+
