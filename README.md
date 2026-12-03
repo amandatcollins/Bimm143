@@ -3,8 +3,8 @@ My classwork for [BIMM143](https://bioboot.github.io/bimm143_F26/) at UC San Die
 
 ## Index
 - Class 04: [Introduction to R]()
-- Class 05: [Data Vis with ggplot]()
-- Class 06: [R functions]()
+- Class 05: [Data Vis with ggplot](Class05/Class05)
+- Class 06: [R functions](Class06/Class06)
 - Class 07: [Machine learning for Bioinformatics 1]()
 - Class 08: [Unsupervised learning mini-project]()
 - Class 10: [Candy Project]()
